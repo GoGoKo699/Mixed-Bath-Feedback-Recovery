@@ -9,6 +9,9 @@
 - [Detector frontier](research/detector-frontier.md): purification access, Schmidt-number effect restriction, the trace-norm single-Kraus reduction, exact separable and higher-rank frontier, finite achieving detector frame.
 - [Consequences](research/consequences.md): comparisons, threshold, dimension dependence, limiting examples and interpretation of what is and is not certified by fidelity.
 
+- [Noisy separable feedback](research/noisy-separable-feedback.md): exact four-effect PPT construction above one half under hidden replacement, local Z/X and genie comparisons, and unrestricted optimum.
+- [Sister: Noisy-Environment-Feedback](https://github.com/GoGoKo699/Noisy-Environment-Feedback): noisy-report framework and transfer.
+
 ## Learn and verify
 
 - [Learning bridge](learning/README.md): Watrous textbook anchor and a complete small example.

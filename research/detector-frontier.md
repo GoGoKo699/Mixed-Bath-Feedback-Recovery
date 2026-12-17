@@ -169,6 +169,10 @@ This follows by squaring the rank law after isolating the nonnegative square roo
 
 The coefficient at rank one uses the exceptional formula and agrees with the stated limit. The result concerns entanglement fidelity at maximally mixed input, not directly worst-case diamond error. It converts to Haar-average pure-state fidelity via $`(dF_r+1)/(d+1)`$.
 
+## Boundary of the clean-report result
+
+The refinement in the clean-measurement converse relies on the receiver obtaining the fine outcome. A fixed noisy report alphabet changes that resource. At qubit residual amplitude one half with four-symbol hidden replacement, the [separable-effect witness](noisy-separable-feedback.md) uses nonprojective full-rank PPT effects and exceeds both one half and the fixed clean-optimal local Z/X detector's noisy score. The exact separable noisy-report optimum is not established.
+
 ## Attribution and verification scope
 
 - M. Gregoratti and R. F. Werner, *Quantum Lost and Found*, J. Mod. Opt. 50, 915–933 (2003), [arXiv:quant-ph/0209025](https://arxiv.org/abs/quant-ph/0209025), Proposition 8: the optimal polar correction for a completely refined Kraus record is inherited. The detector-rank optimization, probability-normalized bound, and achieving constrained frame are the contributions above.
