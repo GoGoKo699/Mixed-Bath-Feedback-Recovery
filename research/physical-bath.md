@@ -139,11 +139,10 @@ This is nondecreasing for $`0\le a\le1`$, as its quadratic coefficient is $`c^2\
 
 For $`0\le c\lt c_*`$, the interior vertex in Theorem 1 is strictly better than $`y=1`$; thus dissipative feedback is necessary to attain $`F_B`$. At $`c=c_*`$ the optimal $`y=1`$ is again unitary. At complete SWAP ($`c=0`$), the unitary receiver cannot change its maximally mixed input, giving $`F_U=1/d^2`$, whereas the optimal dissipative receiver can prepare the detected level and gives $`F_B=1/d`$.
 
-More quantitatively,
+More quantitatively, $`F_B\gt 1/d`$ for every $`c\gt 0`$. The inequality $`F_U\le1/d`$ holds exactly when
 
 ```math
-F_B>1/d\quad\text{for every }c>0,\qquad
-F_U\le1/d\quad\iff\quad c\le\frac1{\sqrt d+1}.
+c\le\frac1{\sqrt d+1}.
 ```
 
 The first claim follows from the positive $`c^4`$ term of the interior formula and monotonicity of the upper branch. The second follows by taking square roots; its boundary is strictly below $`c_*`$. There is thus a finite coupling interval in which deterministic nonunitary feedback can pass the entanglement witness but no unitary-only feedback can pass the same witness. This does **not** show that every unitary-corrected Choi state in that interval is separable. If the output contract is additionally covariant under arbitrary simultaneous input/output basis rotations, one may average the optimal protocol over a shared random choice of basis. The resulting Choi state is isotropic at the same fidelity, so in this covariant subclass the witness is also the exact entanglement-breaking threshold. No shared quantum entanglement is needed for this averaging.
@@ -237,7 +236,7 @@ Each nonzero Kraus matrix is a scalar times a known unitary, so applying the inv
 For $`0\lt c\lt 1`$, the complete ordering is
 
 ```math
-F_0<F_P=F_U\le F_B<F_{\mathrm{sep}}<F_{\mathrm{joint}}=1,
+F_0\lt F_P=F_U\le F_B\lt F_{\mathrm{sep}}\lt F_{\mathrm{joint}}=1.
 ```
 
 where $`F_U\lt F_B`$ precisely below $`c_*`$. The first inequality follows by subtraction, $`F_U-F_0=2(d-1)c(1-c)/d^2`$. To see the strict separable improvement without relying on numerical comparisons, consider local measurements on $`B,P`$ in the same real orthonormal basis and polar feedback for every pair. Those refinements give $`x=1`$ on $`d`$ of the $`d^2`$ pairs and $`x=0`$ on the others. Their score is
