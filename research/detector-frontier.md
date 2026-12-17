@@ -30,7 +30,7 @@ The two formulas differ genuinely at intermediate collision strength. For $`r=1`
 
 Refining each effect into allowed rank-one terms can only increase the attainable fidelity, because the original recovery can ignore the refinement. It therefore suffices to consider effects
 ```math
-M_j=w_j|z_{X_j}\rangle\langle z_{X_j}|,qquad
+M_j=w_j|z_{X_j}\rangle\langle z_{X_j}|,\qquad
 |z_X\rangle=\sum_{e,p}\overline{X_{p e}} |e\rangle_E |p\rangle_P,
 \quad \|X\|_F=1,\quad \mathrm{rank}X\le r.
 ```
