@@ -32,36 +32,36 @@ Refining each effect into allowed rank-one terms can only increase the attainabl
 ```math
 M_j=w_j|z_{X_j}\rangle\langle z_{X_j}|,qquad
 |z_X\rangle=\sum_{e,p}\overline{X_{p e}} |e\rangle_E |p\rangle_P,
-\quad \|X\|_F=1,\quad \operatorname{rank}X\le r.
+\quad \|X\|_F=1,\quad \mathrm{rank}X\le r.
 ```
 
 The vector-to-matrix map is an antilinear Hilbert-space isometry and preserves Schmidt rank. In particular, the outcome has a single (not necessarily normalized) Kraus operator
 
 ```math
 K_j=\sqrt{w_j/d}\,A_j,\qquad
-A_j=c\operatorname{Tr}(X_j)I-isX_j.
+A_j=c\mathrm{Tr}(X_j)I-isX_j.
 ```
 
 This follows by expanding $`U_{SE}(|\psi\rangle_S\otimes|\Phi\rangle_{EP})`$ and taking the detector overlap. The completeness of the effects implies
 ```math
 \sum_jw_j=d^2,\qquad
-\sum_jw_j|\operatorname{Tr}X_j|^2=d.
+\sum_jw_j|\mathrm{Tr}X_j|^2=d.
 ```
 
 The second identity is the expectation of completeness in $`|\Phi\rangle`$.
 
-For a single Kraus operator $`A`$, the maximum of $`\sum_\ell|\operatorname{Tr}(L_\ell A)|^2`$ over recovery Kraus operators with $`\sum_\ell L_\ell^\dagger L_\ell=I`$ is $`\|A\|_*^2`$. For completeness, take singular-value decomposition $`A=V D W^\dagger`$. The operators $`W^\dagger L_\ell V`$ satisfy the same completeness, so the vector over $`\ell`$ of their $`i`$th diagonal entries has Euclidean norm at most one. The triangle inequality after weighting by the diagonal entries of $`D`$ gives the upper bound $`\operatorname{Tr}D`$ on the square root of the score. The unitary $`L=W V^\dagger`$ attains it. Thus the whole optimization is
+For a single Kraus operator $`A`$, the maximum of $`\sum_\ell|\mathrm{Tr}(L_\ell A)|^2`$ over recovery Kraus operators with $`\sum_\ell L_\ell^\dagger L_\ell=I`$ is $`\|A\|_*^2`$. For completeness, take singular-value decomposition $`A=V D W^\dagger`$. The operators $`W^\dagger L_\ell V`$ satisfy the same completeness, so the vector over $`\ell`$ of their $`i`$th diagonal entries has Euclidean norm at most one. The triangle inequality after weighting by the diagonal entries of $`D`$ gives the upper bound $`\mathrm{Tr}D`$ on the square root of the score. The unitary $`L=W V^\dagger`$ attains it. Thus the whole optimization is
 
 ```math
 F_r=\sup\frac1{d^3}\sum_j w_j
-\left\|c\operatorname{Tr}(X_j)I-isX_j\right\|_*^2.
+\left\|c\mathrm{Tr}(X_j)I-isX_j\right\|_*^2.
 ```
 
 There is no omitted normalization by the probability of a detector outcome.
 
 ## Pointwise upper bound and exact optimizer for rank at least two
 
-A global phase on $`X`$ changes only the phase of $`A`$. Choose the phase so $`t=\operatorname{Tr}X\ge0`$ and put $`a=ct`$. Since $`t^2\le r`$ (Cauchy–Schwarz on the singular values), all allowed traces lie in the interval $`[0,\sqrt r]`$.
+A global phase on $`X`$ changes only the phase of $`A`$. Choose the phase so $`t=\mathrm{Tr}X\ge0`$ and put $`a=ct`$. Since $`t^2\le r`$ (Cauchy–Schwarz on the singular values), all allowed traces lie in the interval $`[0,\sqrt r]`$.
 
 For $`A=aI-isX`$, its squared Frobenius norm is
 ```math
@@ -90,7 +90,7 @@ Choose $`r`$ complex numbers $`z_k`$ of equal absolute value $`R`$ whose sum is 
 
 Take $`X`$ diagonal with its first $`r`$ entries $`(a-z_k)/(is)`$ and the remaining entries zero. It has trace $`t`$ and
 ```math
-\|X\|_F^2=\frac{ra^2+rR^2-2a\operatorname{Re}Z}{s^2}=1.
+\|X\|_F^2=\frac{ra^2+rR^2-2a\mathrm{Re}Z}{s^2}=1.
 ```
 
 Its rank is at most $`r`$. The singular values of $`A`$ are $`r`$ copies of $`R`$ and $`d-r`$ copies of $`a`$, giving equality in (1). At $`s=0`$ the answer is instead immediately $`F_r=1`$, since the system is unperturbed, and no special detector is required.
@@ -103,7 +103,7 @@ G_r(x)=\big[(d-r)c\sqrt{x}+\sqrt{r^2c^2 x+rs^2}\big]^2.
 
 This function is concave on its domain: on expansion the only potentially nonlinear term has the form of a nonnegative multiple of $`\sqrt{Ax+Bx^2}`$ with $`A,B\ge0`$, whose second derivative for $`x\gt 0`$ and $`Ax+Bx^2\gt 0`$ is $`-A^2/[4(Ax+Bx^2)^{3/2}]`$; the concavity extends by continuity to the boundary. Completeness and Jensen's inequality imply bound (2):
 ```math
-\frac{1}{d^3}\sum_j w_j G_r(|\operatorname{Tr}X_j|^2)
+\frac{1}{d^3}\sum_j w_j G_r(|\mathrm{Tr}X_j|^2)
 \le \frac1dG_r(1/d).
 
 ```
@@ -125,11 +125,11 @@ Mix these ensembles with weights $`1/(d+1)`$ and $`d/(d+1)`$, respectively, obta
 \sum_j p_j |z_{X_j}\rangle\langle z_{X_j}|=I_{EP}/d^2.
 ```
 
-Therefore $`M_j=d^2p_j|z_{X_j}\rangle\langle z_{X_j}|`$ gives a valid finite POVM of the required Schmidt number. Every branch attains (1) and has $`|\operatorname{Tr}X_j|^2=1/d`$, so the tight frame attains (2), using polar-unitary correction. The explicit enumeration uses at most $`d!+d!\,3^d`$ effects (duplicates can be combined); this is an existence/construction result, **not** an efficient detector compilation claim. Alternatively, a finite subensemble of at most $`d^4`$ members is guaranteed by Carathéodory's theorem in the affine space of trace-one Hermitian matrices of dimension $`d^4-1`$. Either route leaves physical gate count, measurement hardware, detector timing, and the size of the classical message unoptimized.
+Therefore $`M_j=d^2p_j|z_{X_j}\rangle\langle z_{X_j}|`$ gives a valid finite POVM of the required Schmidt number. Every branch attains (1) and has $`|\mathrm{Tr}X_j|^2=1/d`$, so the tight frame attains (2), using polar-unitary correction. The explicit enumeration uses at most $`d!+d!\,3^d`$ effects (duplicates can be combined); this is an existence/construction result, **not** an efficient detector compilation claim. Alternatively, a finite subensemble of at most $`d^4`$ members is guaranteed by Carathéodory's theorem in the affine space of trace-one Hermitian matrices of dimension $`d^4-1`$. Either route leaves physical gate count, measurement hardware, detector timing, and the size of the classical message unoptimized.
 
 ## Why rank one differs
 
-A normalized rank-one $`X`$ has form $`|u\rangle\langle v|`$. After the phase choice $`\operatorname{Tr}X=t\in[0,1]`$, its nonzero support fits into a two-dimensional space where its matrix can be chosen as
+A normalized rank-one $`X`$ has form $`|u\rangle\langle v|`$. After the phase choice $`\mathrm{Tr}X=t\in[0,1]`$, its nonzero support fits into a two-dimensional space where its matrix can be chosen as
 ```math
 X=\begin{pmatrix}t&\sqrt{1-t^2}\\0&0\end{pmatrix}.
 ```

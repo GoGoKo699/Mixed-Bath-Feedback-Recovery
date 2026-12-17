@@ -19,7 +19,7 @@ F=\langle\Phi_d|(\mathrm{id}_R\otimes\mathcal C)(|\Phi_d\rangle\langle\Phi_d|)|\
 Here $`\mathcal C`$ is the entire corrected trace-preserving channel. If outcome $`m`$ induces Kraus operators $`K_{mj}`$ on the system, and the associated receiver has Kraus operators $`L_{m\ell}`$, then
 
 ```math
-F=\frac1{d^2}\sum_{m,j,\ell}|\operatorname{Tr}(L_{m\ell}K_{mj})|^2,
+F=\frac1{d^2}\sum_{m,j,\ell}|\mathrm{Tr}(L_{m\ell}K_{mj})|^2,
 \qquad \sum_\ell L_{m\ell}^\dagger L_{m\ell}=I.
 ```
 
@@ -28,7 +28,7 @@ This normalized Choi overlap counts every branch with its physical weight. It is
 The unmonitored system map is
 
 ```math
-\mathcal T(\rho)=c^2\rho+s^2\operatorname{Tr}(\rho)I/d.
+\mathcal T(\rho)=c^2\rho+s^2\mathrm{Tr}(\rho)I/d.
 ```
 
 For any receiver map $`\mathcal R`$, its entanglement fidelity is $`c^2F(\mathcal R)+s^2/d^2`$, since the constant replacement part always gives Choi overlap $`1/d^2`$. Thus even allowing arbitrary unmonitored recovery the best result is
@@ -53,15 +53,16 @@ Define the threshold
 c_*=\frac{\sqrt{1+4d}-1}{2d}.
 ```
 
-The optimizing parameter and score are
+For $`0\le c\lt c_*`$, the optimizing parameter and score are
+```math
+y_* = \frac{c}{1-dc^2},\qquad
+F_B=\frac1d+\frac{(d-1)c^4}{d(1-dc^2)}.
+```
+
+For $`c_*\le c\le1`$, they are
 
 ```math
-y_* = \begin{cases} c/(1-dc^2),&0\le c<c_*,\\1,&c_*\le c\le1,\end{cases}
-\qquad
-F_B=\begin{cases}
-\displaystyle \frac1d+\frac{(d-1)c^4}{d(1-dc^2)},&0\le c<c_*,\\[4pt]
-\displaystyle \frac{(1+(d-1)c)^2}{d^2},&c_*\le c\le1.
-\end{cases}
+y_*=1,\qquad F_B=\frac{(1+(d-1)c)^2}{d^2}.
 ```
 
 An orthonormal-basis bath measurement and a known phase correction followed by a dissipative recovery attain the optimum with $`d`$ classical labels.
@@ -76,7 +77,7 @@ The interaction commutes with $`V\otimes V`$ for every unitary $`V`$, and $`I/d`
 K_j=\sqrt{w/d}\,(c\delta_{j0}I-is|j\rangle\langle0|),\qquad j=0,\ldots,d-1.
 ```
 
-Indeed, with bath input $`|j\rangle`$, the partial matrix element of the SWAP at bath output $`|0\rangle`$ is $`|j\rangle\langle0|`$. A known diagonal phase on the system output brings $`K_0/\sqrt{w/d}`$ to $`D=\operatorname{diag}(1,c,\ldots,c)`$ without altering the other Kraus matrices except for irrelevant phases. We absorb that correction into the receiver. Factoring out $`w/d`$, the branch objective before the fidelity normalization is
+Indeed, with bath input $`|j\rangle`$, the partial matrix element of the SWAP at bath output $`|0\rangle`$ is $`|j\rangle\langle0|`$. A known diagonal phase on the system output brings $`K_0/\sqrt{w/d}`$ to $`D=\mathrm{diag}(1,c,\ldots,c)`$ without altering the other Kraus matrices except for irrelevant phases. We absorb that correction into the receiver. Factoring out $`w/d`$, the branch objective before the fidelity normalization is
 
 ```math
 Q=\sum_\ell\left|(L_\ell)_{00}+c\sum_{j>0}(L_\ell)_{jj}\right|^2
@@ -165,7 +166,7 @@ Independent local projective measurements in mutually unbiased bases attain the 
 
 ### A. Purifier-only access
 
-Rank-one effects $`w|u\rangle\langle u|`$ on $`P`$ prepare $`B`$ in the known pure state $`|\overline u\rangle`$ with probability $`w/d`$. Here conjugation is in the basis used to define $`|\Phi_d\rangle`$. Since $`P`$ is not acted on by the collision, the same conditional system map arises whether this measurement is viewed as taking place before or after the collision. By unitary covariance we can assume that the conditional bath input is $`|0\rangle`$. Now the normalized system Kraus matrices after tracing out $`B`$ can be gauged to $`D=\operatorname{diag}(1,c,\ldots,c)`$ and $`s|0\rangle\langle j|`$, $`j\gt 0`$. The jump matrices have the opposite orientation to those in the bath-only setting.
+Rank-one effects $`w|u\rangle\langle u|`$ on $`P`$ prepare $`B`$ in the known pure state $`|\overline u\rangle`$ with probability $`w/d`$. Here conjugation is in the basis used to define $`|\Phi_d\rangle`$. Since $`P`$ is not acted on by the collision, the same conditional system map arises whether this measurement is viewed as taking place before or after the collision. By unitary covariance we can assume that the conditional bath input is $`|0\rangle`$. Now the normalized system Kraus matrices after tracing out $`B`$ can be gauged to $`D=\mathrm{diag}(1,c,\ldots,c)`$ and $`s|0\rangle\langle j|`$, $`j\gt 0`$. The jump matrices have the opposite orientation to those in the bath-only setting.
 
 Write $`a=\|((L_\ell)_{00})_\ell\|_2`$. Trace preservation bounds $`a\le1`$, each other diagonal-entry vector by norm one, and $`\sum_{\ell,j\gt 0}|(L_\ell)_{j0}|^2=1-a^2`$. Taking the triangle inequality as before gives the branch objective bound
 
@@ -180,13 +181,13 @@ The identity receiver after the appropriate phase gauge attains equality. Each r
 For a normalized $`BP`$ vector $`|x\rangle=\sum_{ij}X_{ij}|i\rangle_B|j\rangle_P`$, the matrix $`X`$ has Frobenius norm one. A rank-one effect $`w|x\rangle\langle x|`$ induces just one Kraus matrix on $`S`$:
 
 ```math
-K=\sqrt{w/d}\, A,\qquad A=c\,\operatorname{Tr}(X^\dagger)I-isX^\dagger.
+K=\sqrt{w/d}\, A,\qquad A=c\,\mathrm{Tr}(X^\dagger)I-isX^\dagger.
 ```
 
 This follows by direct contraction with the normalized bath-purifier vector. For an arbitrary matrix $`K`$, the best contribution over trace-preserving receivers is $`\|K\|_1^2/d^2`$, where $`\|\cdot\|_1`$ denotes the trace norm (sum of singular values). For clarity, if $`K=V D_K W^\dagger`$ is a singular value decomposition, each diagonal-entry vector $`((W^\dagger L_\ell V)_{jj})_\ell`$ has norm at most one by trace preservation. The triangle inequality gives
 
 ```math
-\sum_\ell|\operatorname{Tr}(L_\ell K)|^2\le(\operatorname{Tr}D_K)^2.
+\sum_\ell|\mathrm{Tr}(L_\ell K)|^2\le(\mathrm{Tr}D_K)^2.
 ```
 
 The single unitary $`L=WV^\dagger`$ attains equality, with arbitrary unitary completion of the polar factors if $`K`$ is singular. This is the familiar pure-branch polar correction of Gregoratti–Werner, rather than a new result. In particular, full CPTP recovery cannot beat unitary correction *when the helper's effect has produced a pure Kraus branch*. Bath-only monitoring differs precisely because the inaccessible purification leaves multiple Kraus operators even for each rank-one measurement effect.
@@ -199,7 +200,7 @@ Every separable positive effect can be refined as a sum of rank-one product effe
 A=c\langle v|\overline u\rangle I-is|\overline u\rangle\langle v|.
 ```
 
-Set $`x=|\langle v|\overline u\rangle|^2\in[0,1]`$. A global phase lets us take the overlap nonnegative. The matrix on the span of $`|\overline u\rangle,|v\rangle`$ has squared Frobenius norm $`2c^2x+s^2`$ (the cross term is imaginary) and determinant with modulus $`cx`$, using $`|c-is|=1`$. For a two-dimensional matrix $`M`$, $`\|M\|_1^2=\operatorname{Tr}(M^\dagger M)+2|\det M|`$. Counting also the $`d-2`$ equal singular values $`c\sqrt x`$ on the complement shows
+Set $`x=|\langle v|\overline u\rangle|^2\in[0,1]`$. A global phase lets us take the overlap nonnegative. The matrix on the span of $`|\overline u\rangle,|v\rangle`$ has squared Frobenius norm $`2c^2x+s^2`$ (the cross term is imaginary) and determinant with modulus $`cx`$, using $`|c-is|=1`$. For a two-dimensional matrix $`M`$, $`\|M\|_1^2=\mathrm{Tr}(M^\dagger M)+2|\det M|`$. Counting also the $`d-2`$ equal singular values $`c\sqrt x`$ on the complement shows
 
 ```math
 g(x):=\|A\|_1^2=\left[(d-2)c\sqrt x+\sqrt{s^2+2c(c+1)x}\right]^2.
@@ -223,7 +224,7 @@ This upper bound covers arbitrary separable effects, not just measurements in ch
 
 ### D. Joint Bell measurement
 
-Let $`\{W_a\}_{a=0}^{d^2-1}`$ be a Weyl unitary error basis: $`W_0=I`$, $`\operatorname{Tr}(W_a^\dagger W_b)=d\delta_{ab}`$, and $`\operatorname{Tr} W_a=0`$ for $`a\ne0`$. The Bell measurement with vectors $`\operatorname{vec}(W_a)/\sqrt d`$ is an orthonormal projective measurement on $`B P`$. In the matrix expression above its Kraus matrices are
+Let $`\{W_a\}_{a=0}^{d^2-1}`$ be a Weyl unitary error basis: $`W_0=I`$, $`\mathrm{Tr}(W_a^\dagger W_b)=d\delta_{ab}`$, and $`\mathrm{Tr} W_a=0`$ for $`a\ne0`$. The Bell measurement with vectors $`\mathrm{vec}(W_a)/\sqrt d`$ is an orthonormal projective measurement on $`B P`$. In the matrix expression above its Kraus matrices are
 
 ```math
 K_0=(c-is/d)I,\qquad K_a=-isW_a^\dagger/d\quad(a\ne0).
