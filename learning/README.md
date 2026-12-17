@@ -37,6 +37,10 @@ If both bath and purifier are independently measured in conjugately unbiased bas
 
 The fixed reduction of the payload channel does not change across the cases, but the allowed measurement and feedback change. The order of these values comes from exact theorems rather than numerical fitting. See the [proofs](../research/physical-bath.md) and [detector comparison](../research/detector-frontier.md).
 
+## Noisy-report worked example
+
+At residual amplitude one half, the clean-optimal local Z/X measurement no longer reaches the qubit witness under a four-symbol hidden-replacement channel. The [new separable-feedback theorem](../research/noisy-separable-feedback.md) constructs a complete cyclically covariant four-effect POVM, checks the positive partial transpose in two-qubit blocks, and incorporates the hidden replacement in an effective effect before computing the normalized all-trial overlap. It proves a strict threshold witness rather than the exact separable optimum. Watrous §§ 2.2–2.3, 3.2, 6.1, 6.2.3 and 7.2 supply the same anchor for channels, measurement, fidelity, PPT/separability and averaging.
+
 ## Following the map
 
-Milestones M01–M13 assemble the single-collision operational model and mathematical tools. M14–M30 connect the mixed-branch converse and attaining receiver to the exact purified detector-resource frontier, ending with one integrated reading of the contribution. This is a project understanding map, not a complete textbook course.
+Milestones M01–M13 assemble the single-collision operational model and mathematical tools. M14–M30 connect the mixed-branch converse and attaining receiver to the exact purified detector-resource frontier, ending with one integrated reading of the contribution and its noisy-report boundary. This is a project understanding map, not a complete textbook course.

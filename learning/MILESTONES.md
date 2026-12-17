@@ -112,7 +112,7 @@ The sole educational anchor is Watrous, *The Theory of Quantum Information* (201
 - **Question:** What does restricting POVM effect Schmidt number mean?
 - **Understanding target:** Distinguish rank-one effects, rank of their associated matrices, separable decompositions and unrestricted measurements.
 - **Dependencies:** [M06](#m06), [M11](#m11).
-- **Connection:** These are physical-access restrictions, not cost in elementary gates.
+- **Connection:** These are physical-access restrictions, not cost in elementary gates. For two qubits, PPT becomes an exact separability test for each normalized effect.
 - **Sources:** [Watrous, § 2.3,6.1–6.2](README.md#anchor-map); [Detector-frontier proof](../research/detector-frontier.md).
 
 ### M13
@@ -211,9 +211,9 @@ The sole educational anchor is Watrous, *The Theory of Quantum Information* (201
 **Exact separable measurement optimum.**
 
 - **Question:** Why do conjugately unbiased product bases attain the optimum over all separable effects?
-- **Understanding target:** Follow the rank-one trace-norm expression, concavity in the squared overlap, and the tight equal-overlap basis construction.
+- **Understanding target:** Follow the rank-one trace-norm expression, concavity in the squared overlap, and the tight equal-overlap basis construction. Explain why noiseless refinement cannot be applied unchanged across the four-symbol noisy link.
 - **Dependencies:** [M12](#m12), [M13](#m13), [M22](#m22).
-- **Connection:** This quantifies two-register access without detector entanglement.
+- **Connection:** This quantifies two-register access without detector entanglement; contrast the [strict noisy-report construction](../research/noisy-separable-feedback.md).
 - **Sources:** [Watrous, § 6.1,7.2](README.md#anchor-map); [Detector-frontier proof](../research/detector-frontier.md).
 
 ### M24
@@ -247,7 +247,7 @@ The sole educational anchor is Watrous, *The Theory of Quantum Information* (201
 **From one branch to a complete detector.**
 
 - **Question:** Why is a favorable branch alone insufficient, and how does a finite frame fix this?
-- **Understanding target:** Explain the equal-trace frame, diagonal and off-diagonal covariance averages, and exact POVM completeness.
+- **Understanding target:** Explain the equal-trace frame, diagonal and off-diagonal covariance averages, and exact POVM completeness. Check the cyclic average of the nonprojective four-effect noisy witness.
 - **Dependencies:** [M13](#m13), [M25](#m25), [M26](#m26).
 - **Connection:** The achieving detector counts every outcome rather than selecting successes.
 - **Sources:** [Watrous, § 7.1–7.2](README.md#anchor-map); [Detector-frontier proof](../research/detector-frontier.md).
@@ -276,5 +276,5 @@ The sole educational anchor is Watrous, *The Theory of Quantum Information* (201
 - **Question:** Why can the same reduced channel have different optimally corrected fidelities?
 - **Understanding target:** Reconstruct the physical-bath, purifier-only, separable, rank-constrained and unrestricted hierarchy; state what is exact and what is not a claim about diamond distance, finite-temperature baths or capacity.
 - **Dependencies:** [M14](#m14), [M20](#m20), [M21](#m21), [M24](#m24), [M28](#m28), [M29](#m29).
-- **Connection:** This unites the model, converse, construction and boundaries.
+- **Connection:** This unites the model, converse, construction and boundaries. Verify that four separable effects beat the qubit witness with a noisy report, without asserting global separable optimality.
 - **Sources:** [Watrous, § 2.2,3.3,4.1,6.1–6.3,7.2](README.md#anchor-map); [Resource consequences](../research/consequences.md).

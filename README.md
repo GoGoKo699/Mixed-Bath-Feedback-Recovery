@@ -85,9 +85,24 @@ For two levels and residual amplitude one third, the sequence of optimal fidelit
 
 [Operational consequences, entanglement witness and its limits](research/consequences.md)
 
+### Hidden replacement: four separable effects suffice
+
+In a qubit collision with residual amplitude one half, suppose the four-symbol detector report is unchanged with probability one third and otherwise replaced by an independent uniform symbol, with the replacement flag hidden. Four full-rank separable effects on bath and purifier, with unitary corrections and no discarded trials, attain **0.501259068720882…**, strictly above one half.
+
+| Detector or benchmark | All-trial fidelity |
+|---|---:|
+| Fixed local Z/X detector, optimal CPTP correction | 0.493125892865949… |
+| New separable four-effect construction | 0.501259068720882… |
+| Separable, replacement flag revealed (upper bound) | 13/24 |
+| Joint unrestricted detector, hidden replacement (exact optimum) | (6+√8)/16 |
+
+The proof certifies separability via positivity under partial transpose, and the strict inequality by exact arithmetic. The separable optimum and LOCC implementation remain open.
+
+[Noisy separable feedback: construction, proof and comparisons](research/noisy-separable-feedback.md) · Sister: [Noisy-Environment-Feedback](https://github.com/GoGoKo699/Noisy-Environment-Feedback)
+
 ## Research scope
 
-The results are exact for the specified isotropic single-collision model, arbitrary system dimension, ideal classical communication, and the stated classes of detector effects and receiver operations. They do not establish optimal circuit cost, a bound in entangled ancilla pairs, an arbitrary-temperature spectrum theorem, a quantum-capacity formula, or general multipartite detector complexity. The polar correction and unrestricted environment-assisted random-unitary correction are established foundations; the physical mixed-bath optimization and constrained detector frontier are the model-specific results developed here.
+The results are exact for the specified isotropic single-collision model, arbitrary system dimension with ideal classical communication (unless the specialized noisy-report model is stated), and the stated classes of detector effects and receiver operations. They do not establish optimal circuit cost, a bound in entangled ancilla pairs, an arbitrary-temperature spectrum theorem, a quantum-capacity formula, or general multipartite detector complexity. The polar correction and unrestricted environment-assisted random-unitary correction are established foundations; the physical mixed-bath optimization and constrained detector frontier are the model-specific results developed here.
 
 - [Related work and precise contribution boundaries](references/RELATED_WORK.md) · [Bibliography](references/references.bib)
 - [Reproducible numerical checks](verification/README.md)
