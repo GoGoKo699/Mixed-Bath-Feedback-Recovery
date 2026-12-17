@@ -30,7 +30,7 @@ The bare channel is depolarizing with $`F_0=(1+(d^2-1)c^2)/d^2`$ and is EB preci
 c_U=\frac{1}{\sqrt d+1},\qquad c_*=\frac{\sqrt{1+4d}-1}{2d}.
 ```
 
-The thresholds satisfy $`c_U\lt c_*\lt c_0`$ (evaluate the increasing polynomial $`dc^2+c-1`$ at $`c_U`$ and $`c_0`$). The optimal unitary-feedback fidelity is $`F_U=(1+(d-1)c)^2/d^2`$, which exceeds $`1/d`$ exactly for $`c\gt c_U`$. In contrast, the optimal arbitrary-CPTP bath-feedback fidelity satisfies $`F_B\gt 1/d`$ for every $`c\gt 0`$, with
+The thresholds satisfy $`c_U\lt c_*\lt c_0`$ (evaluate the increasing polynomial $`dc^2+c-1`$ at $`c_U`$ and $`c_0`$). The optimal unitary-feedback fidelity is $`F_U=(1+(d-1)c)^2/d^2`$, which exceeds $`1/d`$ exactly for $`c\gt c_U`$. In contrast, the optimal arbitrary-CPTP bath-feedback fidelity satisfies $`F_B\gt 1/d`$ for every $`c\gt 0`$. In the dissipative regime $`0\le c\le c_*`$,
 
 ```math
 F_B-1/d=\frac{(d-1)c^4}{d(1-dc^2)}\sim\frac{d-1}{d}c^4\quad(c\downarrow 0,\ d\text{ fixed}).
