@@ -1,0 +1,22 @@
+# Mixed-Bath-Feedback-Recovery
+
+> Exact conditional entanglement fidelities after one partial-SWAP collision with a maximally mixed bath. The resource being priced is physical environmental access, detector-effect Schmidt number, or the permitted recovery-channel class, not a bound on all possible correction hardware.
+
+## Science
+
+- [Overview, formulas and scope](README.md): task, access classes and main results.
+- [Physical bath](research/physical-bath.md): model, normalized Choi score, rank-one measured-bath refinement, conditional multichannel Kraus branches, optimal CPTP receiver and its unitary competitor.
+- [Detector frontier](research/detector-frontier.md): purification access, Schmidt-number effect restriction, the trace-norm single-Kraus reduction, exact separable and higher-rank frontier, finite achieving detector frame.
+- [Consequences](research/consequences.md): comparisons, threshold, dimension dependence, limiting examples and interpretation of what is and is not certified by fidelity.
+
+## Learn and verify
+
+- [Learning bridge](learning/README.md): Watrous textbook anchor and a complete small example.
+- [Thirty milestones](learning/MILESTONES.md): a project-defined conceptual dependency map.
+- [Checks](verification/README.md): reproducible numerical checks and their scope; proofs establish the exact theorems.
+- [Related work](references/RELATED_WORK.md): primary literature and inherited proof ingredients.
+- [Bibliography](references/references.bib): machine-readable citations.
+
+## Interpretive constraints
+
+All measurement outcomes are counted and conditional feedback is deterministic and trace preserving. The system input may be entangled with an inaccessible reference. No coherent transfer from the detector to system and no protected bypass are allowed. The actual purifier is supplied only in the access classes naming it; the physical bath alone does not reveal that purifier. The fidelity is normalized Choi overlap, not a general worst-case diamond-error, storage-lifetime, or quantum-capacity result. Detector Schmidt number measures decomposition ranks of POVM effects, not a gate cost, communication cost, or physical entanglement consumption. The finite attaining frame is not asserted to be an efficient hardware implementation.
